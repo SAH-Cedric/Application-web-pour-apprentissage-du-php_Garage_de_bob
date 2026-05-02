@@ -1,0 +1,33 @@
+<?php
+	$name=''; $phone=''; $mail='';	
+	$db=new PDO('mysql:host=127.0.0.1;dbname=essai', 'root','');
+	if(isset($_POST['btn'])&& $_POST['btn']=="add"){
+		$db->query('INSERT INTO user(name, phone, mail) VALUES("'.$_POST['name'].'","'.$_POST['phone'].'","'.$_POST['mail'].'")');
+	}
+
+	if(isset($_GET['task']) && $_GET['task']=='modif'){
+		$tab=explode(';',$_GET['content']);
+		$name=$tab[1]; $phone=$tab[2]; $mail=$tab[3];
+	}
+?>
+	<form method="POST" action="essai.php">
+		<input type="text" name="name" value="<?=$name ?>" placeholder="name"/><br/>
+		<input type="tel" name="phone" value="<?=$phone ?>" placeholder="phone"/>
+		<input type="mail" name="mail" value="<?=$mail ?>" placeholder="mail"/><br/>
+		<input type="submit" name="btn" value="add" placeholder="add"/>
+		<input type="submit" name="btn" value="update" placeholder="update"/>
+	</form>
+<?php
+	echo '<table border="1">';
+	$req=$db->query('SELECT * FROM user');
+	while($dt=$req->fetch()){
+		$data=$dt['id'].';'.$dt['name'].';'.$dt['phone'].';'.$dt['mail'];
+		echo '<tr>';
+		echo '<td><a href="essai.php?task=modif&content='.$data.'"> modifier</a></td>';
+		echo '<td> supprimer </td>';
+		echo '<td>' .$dt['name']. '</td>';
+		echo '<td>' .$dt['phone']. '</td>';
+		echo '</tr>';
+	}
+	echo '</table>';
+?>
